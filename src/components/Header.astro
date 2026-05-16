@@ -1,0 +1,25 @@
+---
+// Header — appears at the top of every page.
+// `path` lets each page show its own breadcrumb (~/atharva/portfolio, ~/atharva/portfolio/writing, etc.)
+interface Props {
+  path?: string;
+}
+const { path = '~/atharva/portfolio' } = Astro.props;
+
+// Split path into segments so we can color the slashes differently.
+const segments = path.split('/');
+---
+
+<div class="topbar">
+  <a href="/" class="path">
+    {segments.map((seg, i) => (
+      <>
+        {i > 0 && <span class="sep">/</span>}
+        {seg}
+      </>
+    ))}
+  </a>
+  <div class="status">
+    <span class="pulse"></span>online
+  </div>
+</div>

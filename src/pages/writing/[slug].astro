@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+// getStaticPaths tells Astro: "make one page for every blog post."
+// You never touch this — add a markdown file, a page appears.
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+
+<Base
+  title={`${post.data.title} — Atharva Jain`}
+  description={post.data.description}
+  path="~/atharva/portfolio/writing"
+>
+  <article class="post-page">
+    <a href="/writing/" class="back">← all writing</a>
+
+    <div class="post-meta">
+      {fmtDate(post.data.pubDate)}
+      {post.data.updatedDate && ` · updated ${fmtDate(post.data.updatedDate)}`}
+    </div>
+
+    <h1>{post.data.title}</h1>
+    <p class="post-desc">{post.data.description}</p>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {post.data.tags.length > 0 && (
+      <div class="post-tags">
+        {post.data.tags.map((tag) => <span>{tag}</span>)}
+      </div>
+    )}
+  </article>
+</Base>

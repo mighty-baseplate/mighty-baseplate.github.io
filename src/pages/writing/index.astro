@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+---
+
+<Base
+  title="Writing — Atharva Jain"
+  description="Notes on systems, Linux, C, and whatever I'm learning. Written by hand."
+  path="~/atharva/portfolio/writing"
+>
+  <div class="hero" style="padding: 100px 0 60px;">
+    <div class="label">// notes &amp; essays</div>
+    <h1 style="font-size: 60px;">Writing<span class="accent">.</span></h1>
+    <p class="lede">
+      Notes on systems, Linux, C, and whatever I happen to be learning.
+      No content calendar, no SEO games — I write when I have something worth saying.
+    </p>
+  </div>
+
+  <section style="border-top: 0.5px solid var(--rule); padding-top: 56px;">
+    <div class="col-body">
+      <div></div>
+      <div>
+        {posts.length === 0 ? (
+          <p style="color: var(--ink-mute); font-size: 15px;">
+            No posts published yet. First one is on the way.
+          </p>
+        ) : (
+          posts.map((post) => (
+            <a href={`/writing/${post.id}/`} class="post-card">
+              <div class="post-date">{fmtDate(post.data.pubDate)}</div>
+              <div class="post-title">{post.data.title}</div>
+              <div class="post-excerpt">{post.data.description}</div>
+            </a>
+          ))
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
