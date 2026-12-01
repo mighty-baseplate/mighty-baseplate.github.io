@@ -14,12 +14,12 @@ const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 
 // "Now" — update this string when you ship a new month.
-const nowUpdated = '15 may 2026';
+const nowUpdated = '1 dec 2026';
 ---
 
 <Base
   title="Atharva Jain — systems & security"
-  description="Third-year CS student in Hyderabad. Daily-drives Arch, maintains an AUR package, pokes at kernels on Qualcomm hardware."
+  description="Third-year CS student in Hyderabad. Writes C, maintains an AUR package, ships Android apps."
 >
 
   <!-- HERO -->
@@ -27,8 +27,8 @@ const nowUpdated = '15 may 2026';
     <div class="label">// atharva jain · b.tech cse</div>
     <h1>I build close <br/>to the <span class="accent">machine.</span></h1>
     <p class="lede">
-      Systems-leaning CS student in Hyderabad. I daily-drive Arch with Hyprland,
-      maintain an AUR package, and poke at kernels on Qualcomm hardware when nobody's looking.
+      Systems-leaning CS student in Hyderabad. I write C, maintain an AUR package,
+      and ship Android apps that people actually use.
     </p>
     <div class="links">
       <a href="https://github.com/mighty-baseplate" target="_blank" rel="noopener">github <span class="arrow">↗</span></a>
@@ -54,9 +54,14 @@ const nowUpdated = '15 may 2026';
           gets where it's going, why your printer driver is the way it is.
         </p>
         <p>
-          When I'm not breaking things on Arch, I'm reading kernel mailing lists, writing about what
+          When I'm not breaking things on Linux, I'm reading kernel mailing lists, writing about what
           I learn, and trying to ship one real, useful thing every semester. I'd rather have
           <strong>three projects with users</strong> than thirty with stars.
+        </p>
+        <p>
+          I also build Android apps — two of them, Kulpakji and Jain Tirth Darshan, are live on Google Play.
+          This fall I interned at <strong>Toshiba T&amp;D India</strong>, working on TalentLens, a
+          recruitment-automation platform (React, Express, Prisma, FastAPI).
         </p>
       </div>
     </div>
@@ -71,7 +76,7 @@ const nowUpdated = '15 may 2026';
     <div class="col-body">
       <div></div>
       <p class="projects-intro">
-        Four things I'm proud of. Some shipped, some still cooking.
+        A few things I'm proud of. Some shipped, some still cooking.
         I'd rather show fewer projects honestly than a wall of half-finished demos.
       </p>
     </div>
@@ -93,7 +98,8 @@ const nowUpdated = '15 may 2026';
           <div class="project-stack">
             <span>zeek</span><span>elk</span><span>kibana</span><span>iptables</span><span>linux</span>
           </div>
-          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7386801830338621440/" class="project-link" target="_blank" rel="noopener">linkedin post <span class="arrow">↗</span></a>
+          <a href="https://github.com/mighty-baseplate/zeek-threat-hunting-demo" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7386801830338621440/" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">linkedin post <span class="arrow">↗</span></a>
         </div>
       </article>
 
@@ -120,22 +126,43 @@ const nowUpdated = '15 may 2026';
         <div class="project-idx">03</div>
         <div>
           <div class="project-row">
-            <div class="project-name">RB5 Kernel Exploration</div>
-            <div class="project-meta"><span class="status-dot in-progress"></span>2025 · in progress</div>
+            <div class="project-name">Kulpakji &amp; Jain Tirth Darshan</div>
+            <div class="project-meta"><span class="status-dot shipped"></span>2026 · live on google play</div>
           </div>
           <p class="project-desc">
-            Poking at the Linux kernel on a Qualcomm RB5 Gen2 board — memory subsystem, scheduling,
-            the data structures that hold it all together. Half learning project, half excuse to read
-            patches I don't fully understand yet.
+            Two Android apps for Jain pilgrims. Kulpakji is built for the Kulpakji tirth — the app in
+            Kotlin + Jetpack Compose on Firebase, plus a React admin panel to manage its content, all built solo.
+            Jain Tirth Darshan covers darshan and aarti timings, events and yatra guides across Shwetambar tirths.
           </p>
           <div class="project-stack">
-            <span>c</span><span>linux kernel</span><span>qualcomm rb5</span>
+            <span>kotlin</span><span>jetpack compose</span><span>firebase</span><span>react</span>
           </div>
+          <a href="https://play.google.com/store/apps/details?id=com.pentanovel.kulpakji" class="project-link" target="_blank" rel="noopener">kulpakji <span class="arrow">↗</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.pentanovel.jaintirth" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">jain tirth darshan <span class="arrow">↗</span></a>
         </div>
       </article>
 
       <article class="project">
         <div class="project-idx">04</div>
+        <div>
+          <div class="project-row">
+            <div class="project-name">minilang-compiler</div>
+            <div class="project-meta"><span class="status-dot shipped"></span>2026 · shipped</div>
+          </div>
+          <p class="project-desc">
+            A compiler for a small C-like language, written in C with flex and bison. All six phases —
+            lexing, parsing, semantic checks, three-address code, optimization, codegen — plus a
+            Graphviz parse-tree visualizer that shows what each phase produced.
+          </p>
+          <div class="project-stack">
+            <span>c</span><span>flex</span><span>bison</span><span>graphviz</span>
+          </div>
+          <a href="https://github.com/mighty-baseplate/minilang-compiler" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-idx">05</div>
         <div>
           <div class="project-row">
             <div class="project-name">Pan-Tilt Face Tracker</div>
@@ -173,15 +200,15 @@ const nowUpdated = '15 may 2026';
           </li>
           <li>
             <span class="marker">&gt;</span>
-            <span><strong>Learning</strong> C++ properly. RAII is making more sense than it should.</span>
+            <span><strong>Learning</strong> Linux internals properly, from the ground up, before going deeper into the kernel.</span>
+          </li>
+          <li>
+            <span class="marker">&gt;</span>
+            <span><strong>Leading</strong> my team for e-Yantra's Hola The Explorer theme — ROS 2 Humble and MuJoCo.</span>
           </li>
           <li>
             <span class="marker">&gt;</span>
             <span><strong>Reading</strong> kernel mailing list threads with my morning coffee. Most of it goes over my head; some of it doesn't.</span>
-          </li>
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Listening</strong> to too much lo-fi and not enough talks at LPC.</span>
           </li>
         </ul>
       </div>
