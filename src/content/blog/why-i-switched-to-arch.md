@@ -3,7 +3,7 @@ title: "Why I switched from Ubuntu to Arch — and stayed"
 description: "It wasn't about the AUR. It wasn't about ricing. It was about finally understanding what was on my own machine."
 pubDate: 2026-05-12
 tags: ["linux", "arch", "tools"]
-draft: false
+draft: true
 ---
 
 For about a year, my laptop ran Ubuntu and I had no idea what was on it.
