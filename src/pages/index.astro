@@ -14,12 +14,12 @@ const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
 
 // "Now" — update this string when you ship a new month.
-const nowUpdated = '1 dec 2026';
+const nowUpdated = '19 dec 2026';
 ---
 
 <Base
   title="Atharva Jain — systems & security"
-  description="Third-year CS student in Hyderabad. Writes C, maintains an AUR package, ships Android apps."
+  description="Third-year CS student in Hyderabad. Writes C, contributes to Libreswan, ships Android apps."
 >
 
   <!-- HERO -->
@@ -27,7 +27,7 @@ const nowUpdated = '1 dec 2026';
     <div class="label">// atharva jain · b.tech cse</div>
     <h1>I build close <br/>to the <span class="accent">machine.</span></h1>
     <p class="lede">
-      Systems-leaning CS student in Hyderabad. I write C, maintain an AUR package,
+      Systems-leaning CS student in Hyderabad. I write C, contribute upstream to Libreswan,
       and ship Android apps that people actually use.
     </p>
     <div class="links">
@@ -87,6 +87,28 @@ const nowUpdated = '1 dec 2026';
         <div class="project-idx">01</div>
         <div>
           <div class="project-row">
+            <div class="project-name">Libreswan</div>
+            <div class="project-meta"><span class="status-dot shipped"></span>2026 · merged upstream</div>
+          </div>
+          <p class="project-desc">
+            My first merged patch in a real open-source project — Libreswan, the IPsec VPN that ships with
+            most Linux distros. Pluto's log now says what kind of connection it just loaded
+            ("added oriented IKEv2 template connection"). The code change was one function; the work
+            was building pluto, updating expected output across 2,100+ test files, running the full KVM testsuite,
+            and going back and forth with the maintainers until it was right. Credited in the v5.5 release notes.
+          </p>
+          <div class="project-stack">
+            <span>c</span><span>ipsec / ikev2</span><span>linux</span><span>kvm</span>
+          </div>
+          <a href="https://github.com/libreswan/libreswan/pull/3093" class="project-link" target="_blank" rel="noopener">view the pr <span class="arrow">↗</span></a>
+          <a href="https://github.com/libreswan/libreswan/issues/3039" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">issue #3039 <span class="arrow">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-idx">02</div>
+        <div>
+          <div class="project-row">
             <div class="project-name">SentinelGuard</div>
             <div class="project-meta"><span class="status-dot shipped"></span>2025 · cyberquest winner</div>
           </div>
@@ -104,26 +126,26 @@ const nowUpdated = '1 dec 2026';
       </article>
 
       <article class="project">
-        <div class="project-idx">02</div>
+        <div class="project-idx">03</div>
         <div>
           <div class="project-row">
             <div class="project-name">epson-inkjet-printer-m105</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>aur · maintained</div>
+            <div class="project-meta"><span class="status-dot shipped"></span>2026 · aur</div>
           </div>
           <p class="project-desc">
-            An AUR package I maintain for a printer driver that the official channels forgot about.
-            Small contribution, but somebody installs it every week. This is what I mean by useful.
+            I packaged this printer driver for the AUR after the official channels forgot about it.
+            It has since been folded into a combined Epson package — which is how it should go — and the
+            original PKGBUILD lives on in my own repo.
           </p>
           <div class="project-stack">
             <span>pkgbuild</span><span>arch linux</span><span>bash</span>
           </div>
-          <a href="https://aur.archlinux.org/packages/epson-inkjet-printer-m105" class="project-link" target="_blank" rel="noopener">view on aur <span class="arrow">↗</span></a>
-          <a href="https://aur.archlinux.org/packages?K=mighty-baseplate&SeB=m" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">view all packages <span class="arrow">↗</span></a>
+          <a href="https://github.com/mighty-baseplate/epson-m105-aur" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
         </div>
       </article>
 
       <article class="project">
-        <div class="project-idx">03</div>
+        <div class="project-idx">04</div>
         <div>
           <div class="project-row">
             <div class="project-name">Kulpakji &amp; Jain Tirth Darshan</div>
@@ -143,7 +165,7 @@ const nowUpdated = '1 dec 2026';
       </article>
 
       <article class="project">
-        <div class="project-idx">04</div>
+        <div class="project-idx">05</div>
         <div>
           <div class="project-row">
             <div class="project-name">minilang-compiler</div>
@@ -162,7 +184,7 @@ const nowUpdated = '1 dec 2026';
       </article>
 
       <article class="project">
-        <div class="project-idx">05</div>
+        <div class="project-idx">06</div>
         <div>
           <div class="project-row">
             <div class="project-name">Pan-Tilt Face Tracker</div>
@@ -197,6 +219,10 @@ const nowUpdated = '1 dec 2026';
           <li>
             <span class="marker">&gt;</span>
             <span><strong>Building</strong> an audio fingerprinting engine in C — Shazam-style matching, written the slow careful way so I actually understand FFT and hashing instead of importing them.</span>
+          </li>
+          <li>
+            <span class="marker">&gt;</span>
+            <span><strong>Contributing</strong> to Libreswan — first patch merged, next one is getting valgrind running in its GitHub CI.</span>
           </li>
           <li>
             <span class="marker">&gt;</span>
