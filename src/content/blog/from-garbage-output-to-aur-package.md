@@ -2,6 +2,7 @@
 title: "From \"Garbage Output\" to Publishing My First AUR Package"
 description: "An Epson M105 printer that wouldn't work on Arch turned into a deep dive through the CUPS pipeline — and my first package on the AUR."
 pubDate: 2026-02-23
+updatedDate: 2026-12-24
 tags: ["arch", "linux", "open-source", "cups"]
 draft: false
 ---
@@ -229,6 +230,8 @@ After resolving source compliance issues, the package was accepted. Now it is li
 ---
 
 ## Final result
+
+> **Update, December 2026:** this package has been merged into [`epson-inkjet-printer-201215w`](https://aur.archlinux.org/packages/epson-inkjet-printer-201215w), which covers the M100, M105 and M200. Install that one instead: `paru -S epson-inkjet-printer-201215w`. The steps below are how it worked when I wrote this.
 
 Now any Arch user with an Epson M105 can install the driver using:
 
