@@ -1,0 +1,27 @@
+---
+// The two printouts from the Epson M105 story. Drag (or use the arrow keys) to compare.
+---
+
+<figure class="printout">
+  <div class="sheets">
+    <img class="good" src="/hero/hello.jpg" width="1599" height="899" alt="A printed page that reads: Hello Mighty-baseplate here :)" />
+    <img class="bad" src="/hero/garbled.jpg" width="1600" height="1100" alt="A page covered in garbled symbols from the same printer" />
+    <span class="edge"></span>
+    <input type="range" min="0" max="100" step="0.5" value="39.5" aria-label="Compare the garbled page with the working one" />
+  </div>
+  <figcaption>
+    <div class="wrap">
+      The same Epson M105 on Arch Linux, before and after I got its driver working. Drag to compare, or
+      <a href="/writing/from-garbage-output-to-aur-package/">read how I fixed it</a>.
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.printout').forEach((fig) => {
+    const range = fig.querySelector('input')!;
+    const set = () => fig.style.setProperty('--cut', `${range.value}%`);
+    range.addEventListener('input', set);
+    set();
+  });
+</script>

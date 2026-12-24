@@ -1,296 +1,241 @@
 ---
 import Base from '../layouts/Base.astro';
+import Printout from '../components/Printout.astro';
+import PostList from '../components/PostList.astro';
 import { getCollection } from 'astro:content';
 
-// Pull the 3 most recent (non-draft) blog posts.
-// Anything you drop into src/content/blog/ shows up here automatically.
+// The 3 most recent posts. Anything you drop into src/content/blog/ shows up here.
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-// Format a date as "12 MAY 2026"
-const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
-
-// "Now" — update this string when you ship a new month.
-const nowUpdated = '19 dec 2026';
+// "Now": update this when you change the list below.
+const nowUpdated = '19 December 2026';
 ---
 
 <Base
   title="Atharva Jain — systems & security"
   description="Third-year CS student in Hyderabad. Writes C, contributes to Libreswan, ships Android apps."
 >
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="label">// atharva jain · b.tech cse</div>
-    <h1>I build close <br/>to the <span class="accent">machine.</span></h1>
-    <p class="lede">
-      Systems-leaning CS student in Hyderabad. I write C, contribute upstream to Libreswan,
-      and ship Android apps that people actually use.
-    </p>
-    <div class="links">
-      <a href="https://github.com/mighty-baseplate" target="_blank" rel="noopener">github <span class="arrow">↗</span></a>
-      <a href="https://www.linkedin.com/in/jainatharva/" target="_blank" rel="noopener">linkedin <span class="arrow">↗</span></a>
-      <a href="/AtharvaJain_Resume.pdf" target="_blank">résumé <span class="arrow">↓</span></a>
-      <a href="mailto:thisisjn.atharva@gmail.com">email <span class="arrow">→</span></a>
+  <div class="wrap opening">
+    <h1>I build close to the machine.</h1>
+    <div>
+      <p class="lede">
+        Systems-leaning CS student in Hyderabad. I write C, contribute upstream to Libreswan,
+        and ship Android apps that people use.
+      </p>
+      <ul class="links">
+        <li><a href="https://github.com/mighty-baseplate">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jainatharva/">LinkedIn</a></li>
+        <li><a href="/AtharvaJain_Resume.pdf">Résumé (PDF)</a></li>
+        <li><a href="mailto:thisisjn.atharva@gmail.com">Email</a></li>
+      </ul>
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-head">
-      <div class="section-num">01</div>
-      <div class="section-title">About<em>.</em></div>
+  <Printout />
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="intro">
+        A few things I'm proud of. I'd rather show fewer projects honestly than a wall of half-finished demos.
+      </p>
     </div>
-    <div class="col-body about-body">
-      <div></div>
+
+    <ul class="jobs">
+      <li class="job lead">
+        <div class="wrap">
+          <div>
+            <h3>Libreswan</h3>
+            <p class="when"><b>Merged upstream</b>2026</p>
+          </div>
+          <div>
+            <dl class="log">
+              <dt>Before my patch</dt>
+              <dd><code>"east": added oriented IKEv2 connection</code></dd>
+              <dt>After</dt>
+              <dd><code>"east": added oriented IKEv2 <mark>template</mark> connection</code></dd>
+            </dl>
+            <p>
+              My first patch merged upstream, in Libreswan, the IPsec VPN that ships with
+              most Linux distros. Pluto's log now says what kind of connection it just loaded.
+              The code change was one function; the work was building pluto, updating expected output across
+              2,100+ test files, running the full KVM testsuite, and going back and forth with the maintainers
+              until it was right. Credited in the v5.5 release notes.
+            </p>
+            <p class="stack">C, IPsec / IKEv2, Linux, KVM</p>
+            <ul class="links">
+              <li><a href="https://github.com/libreswan/libreswan/pull/3093">View the PR</a></li>
+              <li><a href="https://github.com/libreswan/libreswan/issues/3039">Issue #3039</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <div class="wrap">
+          <div>
+            <h3>SentinelGuard</h3>
+            <p class="when"><b>First place, CyberQuest</b>2025</p>
+          </div>
+          <div>
+            <p>
+              Real-time SOC threat detection: Zeek network monitor feeding the ELK stack,
+              Kibana dashboards, iptables auto-response. Built in a weekend with two teammates.
+              Took first place at CyberQuest 2025.
+            </p>
+            <p class="stack">Zeek, ELK, Kibana, iptables, Linux</p>
+            <ul class="links">
+              <li><a href="https://github.com/mighty-baseplate/zeek-threat-hunting-demo">View on GitHub</a></li>
+              <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7386801830338621440/">LinkedIn post</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <div class="wrap">
+          <div>
+            <h3>AUR package for the Epson M105 driver</h3>
+            <p class="when"><b>Merged into the main Epson package</b>2026</p>
+          </div>
+          <div>
+            <p>
+              I wrote and published the Arch Linux package for Epson's M105 printer driver. In December 2026
+              Arch staff consolidated it into the main Epson M100/M105/M200 driver package through AUR request
+              #90538, so these printers now have one package on Arch. The original PKGBUILD and history live on in my repo.
+            </p>
+            <p class="stack">PKGBUILD, Arch Linux, Bash</p>
+            <ul class="links">
+              <li><a href="https://github.com/mighty-baseplate/epson-m105-aur">View on GitHub</a></li>
+              <li><a href="https://lists.archlinux.org/archives/list/aur-requests@lists.archlinux.org/message/H7CRJ6BSIFBIPZRASKSZ5U2UPF2X2UY7/">AUR request #90538</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <div class="wrap">
+          <div>
+            <h3>Kulpakji and Jain Tirth Darshan</h3>
+            <p class="when"><b>Live on Google Play</b>2026</p>
+          </div>
+          <div>
+            <p>
+              Two Android apps for Jain pilgrims. Kulpakji is built for the Kulpakji tirth: the app in
+              Kotlin and Jetpack Compose on Firebase, plus a React admin panel to manage its content, all built solo.
+              Jain Tirth Darshan covers darshan and aarti timings, events and yatra guides across Shwetambar tirths.
+            </p>
+            <p class="stack">Kotlin, Jetpack Compose, Firebase, React</p>
+            <ul class="links">
+              <li><a href="https://play.google.com/store/apps/details?id=com.pentanovel.kulpakji">Kulpakji</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.pentanovel.jaintirth">Jain Tirth Darshan</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <div class="wrap">
+          <div>
+            <h3>minilang-compiler</h3>
+            <p class="when"><b>Shipped</b>2026</p>
+          </div>
+          <div>
+            <p>
+              A compiler for a small C-like language, written in C with flex and bison. All six phases
+              (lexing, parsing, semantic checks, three-address code, optimization, codegen) plus a
+              Graphviz parse-tree visualizer that shows what each phase produced.
+            </p>
+            <p class="stack">C, flex, bison, Graphviz</p>
+            <ul class="links">
+              <li><a href="https://github.com/mighty-baseplate/minilang-compiler">View on GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <div class="wrap">
+          <div>
+            <h3>Pan-Tilt Face Tracker</h3>
+            <p class="when"><b>Shipped</b>2024</p>
+          </div>
+          <div>
+            <p>
+              Arduino-driven pan-tilt camera that follows your face in real time. OpenCV and MediaPipe do
+              the seeing, servos do the moving. The kind of project that explains itself in five seconds,
+              which is exactly the point.
+            </p>
+            <p class="stack">Python, OpenCV, MediaPipe, Arduino</p>
+            <ul class="links">
+              <li><a href="https://github.com/mighty-baseplate/Face-tracking">View on GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <div class="wrap pair">
       <div>
+        <h2>About</h2>
         <p>
-          I'm a third-year CS undergrad at KLH University, but most of what I actually care about
-          happens outside lectures — in <strong>C</strong>, on Linux, and against hardware that pushes back.
-          I'm drawn to the layers most people skip past: how the kernel schedules, how a packet really
+          I'm a third-year CS undergrad at KLH University, but most of what I care about
+          happens outside lectures: in <strong>C</strong>, on Linux, and against hardware that pushes back.
+          I'm drawn to the layers most people skip past: how the kernel schedules, how a packet
           gets where it's going, why your printer driver is the way it is.
         </p>
         <p>
           When I'm not breaking things on Linux, I'm reading kernel mailing lists, writing about what
-          I learn, and trying to ship one real, useful thing every semester. I'd rather have
+          I learn, and trying to ship one useful thing every semester. I'd rather have
           <strong>three projects with users</strong> than thirty with stars.
         </p>
         <p>
-          I also build Android apps — two of them, Kulpakji and Jain Tirth Darshan, are live on Google Play.
+          I also build Android apps. Two of them, Kulpakji and Jain Tirth Darshan, are live on Google Play.
           This fall I interned at <strong>Toshiba T&amp;D India</strong>, working on TalentLens, a
           recruitment-automation platform (React, Express, Prisma, FastAPI).
         </p>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-head">
-      <div class="section-num">02</div>
-      <div class="section-title">Selected <em>work</em></div>
-    </div>
-    <div class="col-body">
-      <div></div>
-      <p class="projects-intro">
-        A few things I'm proud of. Some shipped, some still cooking.
-        I'd rather show fewer projects honestly than a wall of half-finished demos.
-      </p>
-    </div>
-
-    <div class="projects-list">
-
-      <article class="project">
-        <div class="project-idx">01</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">Libreswan</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2026 · merged upstream</div>
-          </div>
-          <p class="project-desc">
-            My first merged patch in a real open-source project — Libreswan, the IPsec VPN that ships with
-            most Linux distros. Pluto's log now says what kind of connection it just loaded
-            ("added oriented IKEv2 template connection"). The code change was one function; the work
-            was building pluto, updating expected output across 2,100+ test files, running the full KVM testsuite,
-            and going back and forth with the maintainers until it was right. Credited in the v5.5 release notes.
-          </p>
-          <div class="project-stack">
-            <span>c</span><span>ipsec / ikev2</span><span>linux</span><span>kvm</span>
-          </div>
-          <a href="https://github.com/libreswan/libreswan/pull/3093" class="project-link" target="_blank" rel="noopener">view the pr <span class="arrow">↗</span></a>
-          <a href="https://github.com/libreswan/libreswan/issues/3039" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">issue #3039 <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-idx">02</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">SentinelGuard</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2025 · cyberquest winner</div>
-          </div>
-          <p class="project-desc">
-            Real-time SOC threat detection — Zeek network monitor feeding the ELK stack,
-            Kibana dashboards, iptables auto-response. Built in a weekend with two teammates.
-            Took first place at CyberQuest 2025.
-          </p>
-          <div class="project-stack">
-            <span>zeek</span><span>elk</span><span>kibana</span><span>iptables</span><span>linux</span>
-          </div>
-          <a href="https://github.com/mighty-baseplate/zeek-threat-hunting-demo" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
-          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7386801830338621440/" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">linkedin post <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-idx">03</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">AUR package — Epson M105 driver</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2026 · aur</div>
-          </div>
-          <p class="project-desc">
-            I wrote and published the Arch Linux package for Epson's M105 printer driver. In December 2026
-            Arch staff consolidated it into the main Epson M100/M105/M200 driver package through AUR request
-            #90538, so these printers now have one package on Arch. The original PKGBUILD and history live on in my repo.
-          </p>
-          <div class="project-stack">
-            <span>pkgbuild</span><span>arch linux</span><span>bash</span>
-          </div>
-          <a href="https://github.com/mighty-baseplate/epson-m105-aur" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
-          <a href="https://lists.archlinux.org/archives/list/aur-requests@lists.archlinux.org/message/H7CRJ6BSIFBIPZRASKSZ5U2UPF2X2UY7/" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">aur request #90538 <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-idx">04</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">Kulpakji &amp; Jain Tirth Darshan</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2026 · live on google play</div>
-          </div>
-          <p class="project-desc">
-            Two Android apps for Jain pilgrims. Kulpakji is built for the Kulpakji tirth — the app in
-            Kotlin + Jetpack Compose on Firebase, plus a React admin panel to manage its content, all built solo.
-            Jain Tirth Darshan covers darshan and aarti timings, events and yatra guides across Shwetambar tirths.
-          </p>
-          <div class="project-stack">
-            <span>kotlin</span><span>jetpack compose</span><span>firebase</span><span>react</span>
-          </div>
-          <a href="https://play.google.com/store/apps/details?id=com.pentanovel.kulpakji" class="project-link" target="_blank" rel="noopener">kulpakji <span class="arrow">↗</span></a>
-          <a href="https://play.google.com/store/apps/details?id=com.pentanovel.jaintirth" class="project-link" target="_blank" rel="noopener" style="margin-left: 1rem;">jain tirth darshan <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-idx">05</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">minilang-compiler</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2026 · shipped</div>
-          </div>
-          <p class="project-desc">
-            A compiler for a small C-like language, written in C with flex and bison. All six phases —
-            lexing, parsing, semantic checks, three-address code, optimization, codegen — plus a
-            Graphviz parse-tree visualizer that shows what each phase produced.
-          </p>
-          <div class="project-stack">
-            <span>c</span><span>flex</span><span>bison</span><span>graphviz</span>
-          </div>
-          <a href="https://github.com/mighty-baseplate/minilang-compiler" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-idx">06</div>
-        <div>
-          <div class="project-row">
-            <div class="project-name">Pan-Tilt Face Tracker</div>
-            <div class="project-meta"><span class="status-dot shipped"></span>2024 · shipped</div>
-          </div>
-          <p class="project-desc">
-            Arduino-driven pan-tilt camera that follows your face in real time. OpenCV + MediaPipe doing
-            the seeing, servos doing the moving. The kind of project that explains itself in five seconds —
-            which is exactly the point.
-          </p>
-          <div class="project-stack">
-            <span>python</span><span>opencv</span><span>mediapipe</span><span>arduino</span>
-          </div>
-          <a href="https://github.com/mighty-baseplate/Face-tracking" class="project-link" target="_blank" rel="noopener">view on github <span class="arrow">↗</span></a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- NOW -->
-  <section id="now">
-    <div class="section-head">
-      <div class="section-num">03</div>
-      <div class="section-title"><em>Now</em></div>
-    </div>
-    <div class="col-body">
-      <div></div>
-      <div>
-        <div class="now-stamp">// last updated: {nowUpdated}</div>
-        <ul class="now-list">
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Building</strong> an audio fingerprinting engine in C — Shazam-style matching, written the slow careful way so I actually understand FFT and hashing instead of importing them.</span>
-          </li>
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Contributing</strong> to Libreswan — first patch merged, next one is getting valgrind running in its GitHub CI.</span>
-          </li>
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Learning</strong> Linux internals properly, from the ground up, before going deeper into the kernel.</span>
-          </li>
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Leading</strong> my team for e-Yantra's Hola The Explorer theme — ROS 2 Humble and MuJoCo.</span>
-          </li>
-          <li>
-            <span class="marker">&gt;</span>
-            <span><strong>Reading</strong> kernel mailing list threads with my morning coffee. Most of it goes over my head; some of it doesn't.</span>
-          </li>
+      <div id="now">
+        <h2>Now</h2>
+        <ul class="now">
+          <li><strong>Building</strong> an audio fingerprinting engine in C. Shazam-style matching, written the slow careful way so I understand FFT and hashing instead of importing them.</li>
+          <li><strong>Contributing</strong> to Libreswan. First patch merged, next one is getting valgrind running in its GitHub CI.</li>
+          <li><strong>Learning</strong> Linux internals properly, from the ground up, before going deeper into the kernel.</li>
+          <li><strong>Leading</strong> my team for e-Yantra's Hola The Explorer theme, with ROS 2 Humble and MuJoCo.</li>
+          <li><strong>Reading</strong> kernel mailing list threads with my morning coffee. Most of it goes over my head; some of it doesn't.</li>
         </ul>
+        <p class="stamp">Last updated {nowUpdated}</p>
       </div>
     </div>
   </section>
 
-  <!-- WRITING — pulled dynamically from content/blog -->
   <section id="writing">
-    <div class="section-head">
-      <div class="section-num">04</div>
-      <div class="section-title">Writing<em>.</em></div>
-    </div>
-    <div class="col-body">
-      <div></div>
-      <div>
-        {recentPosts.length === 0 ? (
-          <p style="color: var(--ink-mute); font-size: 14.5px; max-width: 580px;">
-            No posts yet — first one coming soon.
-          </p>
-        ) : (
-          recentPosts.map((post) => (
-            <a href={`/writing/${post.id}/`} class="post-card">
-              <div class="post-date">{fmtDate(post.data.pubDate)}</div>
-              <div class="post-title">{post.data.title}</div>
-              <div class="post-excerpt">{post.data.description}</div>
-            </a>
-          ))
-        )}
-        <a href="/writing/" class="writing-all">all writing <span style="color: var(--ink-mute); margin-left: 2px;">→</span></a>
-      </div>
+    <div class="wrap">
+      <h2>Writing</h2>
+      <PostList posts={recentPosts} />
+      <a href="/writing/" class="more">All writing</a>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-head">
-      <div class="section-num">05</div>
-      <div class="section-title">Get in <em>touch</em></div>
+  <div class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>
+        If you're working on something at the systems level, in kernel or security,
+        or you just want to talk about a printer driver, email me. I read everything,
+        and I usually reply within a day.
+      </p>
+      <a href="mailto:thisisjn.atharva@gmail.com" class="email">thisisjn.atharva@gmail.com</a>
+      <ul class="links">
+        <li><a href="https://github.com/mighty-baseplate">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jainatharva/">LinkedIn</a></li>
+        <li><a href="https://aur.archlinux.org/account/mighty-baseplate">AUR</a></li>
+      </ul>
     </div>
-    <div class="col-body contact-body">
-      <div></div>
-      <div>
-        <p>
-          If you're working on something at the systems level, in kernel or security,
-          or you just want to talk about a printer driver — email me. I read everything,
-          I usually reply within a day.
-        </p>
-        <a href="mailto:thisisjn.atharva@gmail.com" class="contact-email">thisisjn.atharva@gmail.com</a>
-        <div class="contact-links">
-          <a href="https://github.com/mighty-baseplate" target="_blank" rel="noopener">github</a>
-          <a href="https://www.linkedin.com/in/jainatharva/" target="_blank" rel="noopener">linkedin</a>
-          <a href="https://aur.archlinux.org/account/mighty-baseplate" target="_blank" rel="noopener">aur</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  </div>
 </Base>
