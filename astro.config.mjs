@@ -9,6 +9,9 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://mighty-baseplate.github.io',
   integrations: [mdx(), sitemap()],
+  markdown: {
+    shikiConfig: { theme: 'github-light-high-contrast' },
+  },
   build: {
     format: 'directory',
   },

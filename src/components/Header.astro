@@ -1,25 +1,15 @@
 ---
-// Header — appears at the top of every page.
-// `path` lets each page show its own breadcrumb (~/atharva/portfolio, ~/atharva/portfolio/writing, etc.)
-interface Props {
-  path?: string;
-}
-const { path = '~/atharva/portfolio' } = Astro.props;
-
-// Split path into segments so we can color the slashes differently.
-const segments = path.split('/');
+// Header: name on the left, the three places people go on the right.
+const here = Astro.url.pathname;
 ---
 
-<div class="topbar">
-  <a href="/" class="path">
-    {segments.map((seg, i) => (
-      <>
-        {i > 0 && <span class="sep">/</span>}
-        {seg}
-      </>
-    ))}
-  </a>
-  <div class="status">
-    <span class="pulse"></span>online
+<header class="site-head">
+  <div class="wrap">
+    <a href="/" class="name">Atharva Jain</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/writing/" aria-current={here.startsWith('/writing') ? 'page' : undefined}>Writing</a>
+      <a href="/AtharvaJain_Resume.pdf">Résumé</a>
+    </nav>
   </div>
-</div>
+</header>

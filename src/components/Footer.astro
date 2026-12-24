@@ -1,12 +1,11 @@
 ---
-// Footer — appears at the bottom of every page.
-// Auto-updates the year so you don't have to remember.
+// Footer: appears at the bottom of every page. The year updates on each build.
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <div>
-    <span class="prompt">$</span> built by hand in hyderabad, {year}<span class="cursor"></span>
+<footer class="foot">
+  <div class="wrap">
+    <span>Atharva Jain, Hyderabad, {year}</span>
+    <a href="/rss.xml">RSS feed</a>
   </div>
-  <div>v0.1.0</div>
 </footer>
