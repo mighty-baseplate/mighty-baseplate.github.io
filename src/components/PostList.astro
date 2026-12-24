@@ -1,0 +1,24 @@
+---
+// The list of posts, used on the homepage and on /writing.
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'blog'>[]; }
+const { posts } = Astro.props;
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+{posts.length === 0 ? (
+  <p class="intro">No posts published yet. First one is on the way.</p>
+) : (
+  <ul class="posts">
+    {posts.map((post) => (
+      <li>
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{fmtDate(post.data.pubDate)}</time>
+        <div>
+          <h3><a href={`/writing/${post.id}/`}>{post.data.title}</a></h3>
+          <p>{post.data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

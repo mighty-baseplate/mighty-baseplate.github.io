@@ -16,33 +16,25 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <Base
   title={`${post.data.title} — Atharva Jain`}
   description={post.data.description}
-  path="~/atharva/portfolio/writing"
 >
-  <article class="post-page">
-    <a href="/writing/" class="back">← all writing</a>
-
-    <div class="post-meta">
-      {fmtDate(post.data.pubDate)}
-      {post.data.updatedDate && ` · updated ${fmtDate(post.data.updatedDate)}`}
-    </div>
-
+  <article class="post">
+    <a href="/writing/" class="back">All writing</a>
     <h1>{post.data.title}</h1>
-    <p class="post-desc">{post.data.description}</p>
+    <p class="lede">{post.data.description}</p>
+    <p class="date">
+      {fmtDate(post.data.pubDate)}{post.data.updatedDate && `, updated ${fmtDate(post.data.updatedDate)}`}
+    </p>
 
     <div class="prose">
       <Content />
     </div>
 
-    {post.data.tags.length > 0 && (
-      <div class="post-tags">
-        {post.data.tags.map((tag) => <span>{tag}</span>)}
-      </div>
-    )}
+    {post.data.tags.length > 0 && <p class="tags">Filed under {post.data.tags.join(', ')}</p>}
   </article>
 </Base>
