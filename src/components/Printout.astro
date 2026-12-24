@@ -19,9 +19,41 @@
 
 <script>
   document.querySelectorAll<HTMLElement>('.printout').forEach((fig) => {
+    const sheets = fig.querySelector<HTMLElement>('.sheets')!;
     const range = fig.querySelector('input')!;
-    const set = () => fig.style.setProperty('--cut', `${range.value}%`);
-    range.addEventListener('input', set);
-    set();
+    const show = () => fig.style.setProperty('--cut', `${range.value}%`);
+    const moveTo = (x: number) => {
+      const box = sheets.getBoundingClientRect();
+      range.value = String(((x - box.left) / box.width) * 100);
+      show();
+    };
+
+    // Keyboard: the range input handles the arrow keys.
+    range.addEventListener('input', show);
+
+    // Mouse and touch: drag anywhere on the photos. Phones only let you drag a
+    // range input by its small thumb, so the pointer is handled here instead.
+    let start: { x: number; y: number } | null = null;
+    let dragging = false;
+    sheets.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY };
+      dragging = false;
+    });
+    sheets.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      if (!dragging) {
+        const dx = Math.abs(e.clientX - start.x);
+        if (dx < 4 || dx < Math.abs(e.clientY - start.y)) return;
+        dragging = true;
+        sheets.setPointerCapture(e.pointerId);
+      }
+      moveTo(e.clientX);
+    });
+    const stop = () => { start = null; };
+    sheets.addEventListener('pointerup', stop);
+    sheets.addEventListener('pointercancel', stop);
+    sheets.addEventListener('click', (e) => moveTo(e.clientX));
+    show();
   });
 </script>
